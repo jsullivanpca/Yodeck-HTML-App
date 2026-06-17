@@ -1,0 +1,23 @@
+{
+  "fields": [
+    {
+      "name": "title",
+      "label": "Library Title",
+      "type": "text",
+      "default": "Video Library"
+    },
+    {
+      "name": "cols",
+      "label": "Grid Columns",
+      "type": "number",
+      "default": 4
+    },
+    {
+      "name": "accent",
+      "label": "Accent Color",
+      "type": "color",
+      "default": "#e63329"
+    }
+  ],
+  "fieldsOrder": ["title", "cols", "accent"]
+}

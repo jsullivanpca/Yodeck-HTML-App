@@ -1,0 +1,22 @@
+{
+  "title": "Video Library",
+  "cols": 4,
+  "accent": "#e63329",
+  "videos": [
+    {
+      "title": "AAM",
+      "file": "https://mna-ga-2026.s3.us-east-2.amazonaws.com/videos/african_american.mp4",
+      "logo": "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/aam.png"
+    },
+    {
+      "title": "Chaplains",
+      "file": "https://mna-ga-2026.s3.us-east-2.amazonaws.com/videos/chaplain.mp4",
+      "logo": "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/chaplains.png"
+    },
+    {
+      "title": "Native American",
+      "file": "https://mna-ga-2026.s3.us-east-2.amazonaws.com/videos/native_american.mp4",
+      "logo": "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/native_american.png"
+    }
+  ]
+}
