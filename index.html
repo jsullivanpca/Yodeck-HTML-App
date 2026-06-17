@@ -309,21 +309,23 @@
       cols: 4,
       accent: "#e63329",
       videos: [
-        {
-          title: "AAM",
-          vimeo: "1202001669",
-          logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/aam.png"
-        },
-        {
-          title: "Chaplains",
-          vimeo: "1202001670",
-          logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/chaplains.png"
-        },
-        {
-          title: "Native American",
-          vimeo: "1202001668",
-          logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/native_american.png"
-        }
+        { title: "AAM",                youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/aam.png" },
+        { title: "Brazilian",          youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/brazilian.png" },
+        { title: "Chaplains",          youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/chaplains.png" },
+        { title: "Chinese",            youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/chinese.png" },
+        { title: "Disaster Relief",    youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/disaster_relief.png" },
+        { title: "ESL",                youtube: "n3KhwbC2J_4",   logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/esl.png" },
+        { title: "Haitian",            youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/haitian.png" },
+        { title: "Hispanic",           youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/hispanic.png" },
+        { title: "Kali",               youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/kali.png" },
+        { title: "Korean",             youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/korean.png" },
+        { title: "Mercy",              youtube: "jrvcNLYFl-Y",   logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/mercy.png" },
+        { title: "Metanoia",           youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/metanoia.png" },
+        { title: "MNA Church Planting",youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/mna_church_planting.png" },
+        { title: "MTS",                youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/mts.png" },
+        { title: "Native American",    youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/native_american.png" },
+        { title: "RIM",                youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/rim.png" },
+        { title: "Rural Ministry",     youtube: "",               logo: "https://mna-ga-2026.s3.us-east-2.amazonaws.com/logos/rural.png" }
       ]
     };
     // ─────────────────────────────────────────────────────────────────────────
@@ -429,10 +431,16 @@
       card.appendChild(thumbWrap);
       card.appendChild(info);
 
-      card.addEventListener('click', () => openVideo(v));
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(v); }
-      });
+      if (v.youtube) {
+        card.addEventListener('click', () => openVideo(v));
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(v); }
+        });
+      } else {
+        card.style.opacity = '0.45';
+        card.style.cursor = 'default';
+        card.setAttribute('aria-label', v.title + ' — coming soon');
+      }
 
       return card;
     }
@@ -449,7 +457,8 @@
 
     // ── Open / close video ───────────────────────────────────────────────────
     function openVideo(v) {
-      player.src = 'https://player.vimeo.com/video/' + v.vimeo + '?badge=0&autopause=0&autoplay=1&player_id=0&app_id=58479';
+      const origin = encodeURIComponent(window.location.origin || 'https://jsullivanpca.github.io');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?autoplay=1&rel=0&origin=' + origin;
       overlayTitle.textContent = v.title || '';
       overlay.classList.add('active');
     }
