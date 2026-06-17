@@ -16,7 +16,7 @@
       --text: #f0f0f0;
       --muted: #888;
       --radius: 10px;
-      --cols: 4;
+      --cols: 5;
     }
 
     html, body {
@@ -305,7 +305,7 @@
   <script>
     // ── Manifest — edit this to add/remove/update videos ─────────────────────
     const MANIFEST = {
-      title: "Video Library",
+      title: "MNA Video Library",
       cols: 4,
       accent: "#e63329",
       videos: [
@@ -413,23 +413,7 @@
         </svg>`;
       thumbWrap.appendChild(badge);
 
-      const info = document.createElement('div');
-      info.className = 'card-info';
-
-      const title = document.createElement('div');
-      title.className = 'card-title';
-      title.textContent = v.title || 'Untitled';
-      info.appendChild(title);
-
-      if (v.description) {
-        const desc = document.createElement('div');
-        desc.className = 'card-desc';
-        desc.textContent = v.description;
-        info.appendChild(desc);
-      }
-
       card.appendChild(thumbWrap);
-      card.appendChild(info);
 
       if (v.youtube) {
         card.addEventListener('click', () => openVideo(v));
